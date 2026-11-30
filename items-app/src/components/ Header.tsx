@@ -3,7 +3,7 @@ export default function Header() {
 return (
 <header className="bg-gray-800 text-white p-4">
 <nav className="flex gap-4">
-<Link to="/">Home</Link>
+<Link to="/">Aura</Link>
 <Link to="/items">Items</Link>
 </nav>
 </header>
