@@ -1,62 +1,120 @@
+
 import axios from "axios";
+import { fetchAuthSession } from "aws-amplify/auth";
 import type { Item } from "../types/Item";
- 
-export type ItemService = {
-  getAll: () => Promise<Item[]>;
-  get: (id: string) => Promise<Item>;
-  put: (item: Item) => Promise<Item>;
-  delete: (id: string) => Promise<void>;
+
+type DummyProduct = {
+  id: number;
+  title: string;
+  description: string;
+  price: number;
+  thumbnail: string;
 };
- 
-const DEFAULT_BASE_URL =
-  "https://3m547weewl.execute-api.us-east-1.amazonaws.com";
- 
-const createItemService = (
-  baseURL: string = DEFAULT_BASE_URL
-): ItemService => {
-  const client = axios.create({ baseURL });
- 
-  const getAll = async (): Promise<Item[]> => {
-    try {
-      const response = await client.get<Item[]>("/items");
-      return response.data;
-    } catch (error) {
-      console.error("Error fetching items", error);
-      throw error;
-    }
-  };
- 
-  const get = async (id: string): Promise<Item> => {
-    try {
-      const response = await client.get<Item>(`/items/${id}`);
-      return response.data;
-    } catch (error) {
-      console.error(`Error fetching item with id ${id}`, error);
-      throw error;
-    }
-  };
- 
-  const put = async (item: Item): Promise<Item> => {
-    try {
-      const response = await client.put<Item>("/items", item);
-      return response.data;
-    } catch (error) {
-      console.error("Error saving item", error);
-      throw error;
-    }
-  };
- 
-  const remove = async (id: string): Promise<void> => {
-    try {
-      await client.delete<void>(`/items/${id}`);
-    } catch (error) {
-      console.error(`Error deleting item with id ${id}`, error);
-      throw error;
-    }
-  };
- 
-  return { getAll, get, put, delete: remove };
+
+type DummyProductList = {
+  products: DummyProduct[];
+  total: number;
+  skip: number;
+  limit: number;
 };
- 
-const itemService = createItemService();
-export default itemService;
+
+const client = axios.create({
+  baseURL: "https://93cp3nxh48.execute-api.us-east-1.amazonaws.com",
+});
+
+// Get AWS authentication details
+const getAuthConfig = async () => {
+  const session = await fetchAuthSession();
+
+  const idToken = session.tokens?.idToken?.toString();
+
+  if (!idToken) {
+    throw new Error("No IdToken available for authorization");
+  }
+
+  return {
+    headers: {
+      Authorization: idToken,
+    },
+  };
+};
+
+// Convert API product into Item format
+const convertProduct = (product: DummyProduct): Item => ({
+  id: String(product.id),
+  title: product.title,
+  description: product.description,
+  price: product.price,
+  imageUrl: product.thumbnail,
+});
+
+// Get all products
+const getAll = async (): Promise<Item[]> => {
+  const response = await client.get<DummyProductList>(
+    "/products?limit=30",
+    await getAuthConfig()
+  );
+
+  return response.data.products.map(convertProduct);
+};
+
+// Get one product
+const get = async (id: string): Promise<Item> => {
+  const response = await client.get<DummyProduct>(
+    `/products/${id}`,
+    await getAuthConfig()
+  );
+
+  return convertProduct(response.data);
+};
+
+// Create a new product
+const create = async (item: Item): Promise<Item> => {
+  const response = await client.post<DummyProduct>(
+    "/products/add",
+    {
+      title: item.title,
+      description: item.description,
+      price: item.price,
+      thumbnail: item.imageUrl,
+    },
+    await getAuthConfig()
+  );
+
+  return convertProduct(response.data);
+};
+
+// Update an existing product
+const update = async (item: Item): Promise<Item> => {
+  const response = await client.put<DummyProduct>(
+    `/products/${item.id}`,
+    {
+      title: item.title,
+      description: item.description,
+      price: item.price,
+      thumbnail: item.imageUrl,
+    },
+    await getAuthConfig()
+  );
+
+  return convertProduct(response.data);
+};
+
+// Delete a product
+const remove = async (id: string): Promise<void> => {
+  await client.delete(
+    `/products/${id}`,
+    await getAuthConfig()
+  );
+};
+
+// Item service
+const ItemService = {
+  getAll,
+  get,
+  create,
+  update,
+  delete: remove,
+};
+
+export default ItemService;
