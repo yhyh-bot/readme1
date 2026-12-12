@@ -2,13 +2,14 @@ import React from 'react';
 import { Container } from './Layout';
 import { Heading, Text } from './Typography';
 import { Button } from './Button';
- 
+
 export const AsymmetricHero: React.FC = () => {
   return (
     <section className="relative py-20 lg:py-32 overflow-hidden">
       <Container>
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Side: Content */}
+
+          {/* Left side: heading, text, buttons and avatars */}
           <div className="relative z-10">
             <Heading level={1} className="mb-6">
               Level up your <br />
@@ -36,12 +37,10 @@ export const AsymmetricHero: React.FC = () => {
               </p>
             </div>
           </div>
- 
-          {/* Right Side: Visual Element */}
+
+          {/* Right side: decorative code card */}
           <div className="relative">
-            {/* Background Blob */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-indigo-50 rounded-full blur-3xl -z-10" />
-            {/* Decorative Mock UI Card */}
             <div className="relative bg-white p-4 rounded-3xl shadow-2xl border border-slate-100 rotate-2 hover:rotate-0 transition-transform duration-500">
               <div className="bg-slate-900 rounded-2xl overflow-hidden p-1 shadow-inner">
                 <div className="flex gap-1.5 p-3">
@@ -56,7 +55,8 @@ export const AsymmetricHero: React.FC = () => {
                   <p className="text-indigo-400">{"}"}</p>
                 </div>
               </div>
-              {/* Floating Badge */}
+
+              {/* Bouncing "Course Completed" badge */}
               <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-50 animate-bounce">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 font-bold">✓</div>
@@ -68,6 +68,7 @@ export const AsymmetricHero: React.FC = () => {
               </div>
             </div>
           </div>
+
         </div>
       </Container>
     </section>

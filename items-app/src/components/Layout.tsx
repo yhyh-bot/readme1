@@ -1,10 +1,12 @@
 import React, { type ReactNode } from 'react';
 
+// Props shared by both components
 interface LayoutProps {
-  children: ReactNode;
-  className?: string;
+  children: ReactNode;      // whatever is placed inside
+  className?: string;       // extra styles you can add
 }
 
+// Container: centers content and adds side padding
 export const Container: React.FC<LayoutProps> = ({
   children, className = ""
 }) => (
@@ -13,8 +15,9 @@ export const Container: React.FC<LayoutProps> = ({
   </div>
 );
 
+// Section: adds vertical spacing and a background colour
 interface SectionProps extends LayoutProps {
-  bg?: string;
+  bg?: string;              // Tailwind background class, defaults to white
 }
 
 export const Section: React.FC<SectionProps> = ({

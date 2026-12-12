@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuthenticator } from "@aws-amplify/ui-react";
@@ -12,6 +11,7 @@ import { Input } from "../components/Input";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 
+// Admin page: add, edit and delete items
 export default function ItemAdmin() {
 
   // Check the signed-in user
@@ -26,11 +26,13 @@ export default function ItemAdmin() {
     return <Navigate to="/" replace />;
   }
 
-  const [items, setItems] = useState<Item[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [formError, setFormError] = useState("");
+  // Data and messages the page keeps track of
+  const [items, setItems] = useState<Item[]>([]);      // all items from the database
+  const [loading, setLoading] = useState(true);        // true while items are loading
+  const [error, setError] = useState("");              // page-level error message
+  const [formError, setFormError] = useState("");      // form error message
 
+  // What is currently typed into the form
   const [formData, setFormData] = useState({
     id: "",
     title: "",
@@ -38,8 +40,10 @@ export default function ItemAdmin() {
     price: "",
   });
 
+  // true = editing an existing item, false = adding a new one
   const [isEditing, setIsEditing] = useState(false);
 
+  // Gets all items from the service and stores them
   const loadItems = async () => {
     try {
       const data = await itemService.getAll();
@@ -52,10 +56,12 @@ export default function ItemAdmin() {
     }
   };
 
+  // Load the items once when the page first opens
   useEffect(() => {
     loadItems();
   }, []);
 
+  // Updates the form data as you type, and clears any form error
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -69,6 +75,7 @@ export default function ItemAdmin() {
     setFormError("");
   };
 
+  // Saves the form: updates an existing item or creates a new one
   const handleSave = async () => {
 
     if (isEditing && !formData.id) {
@@ -76,6 +83,7 @@ export default function ItemAdmin() {
       return;
     }
 
+    // Make sure the required fields are filled in
     if (
       !formData.title ||
       !formData.description ||
@@ -85,6 +93,7 @@ export default function ItemAdmin() {
       return;
     }
 
+    // Build the item (price is converted from text to a number)
     const itemToSave: Item = {
       id: formData.id,
       title: formData.title,
@@ -100,6 +109,7 @@ export default function ItemAdmin() {
         await itemService.create(itemToSave);
       }
 
+      // Clear the form and reload the list
       setFormData({
         id: "",
         title: "",
@@ -118,6 +128,7 @@ export default function ItemAdmin() {
     }
   };
 
+  // Puts an item's details into the form so it can be edited
   const handleUpdate = (item: Item) => {
     setFormData({
       id: item.id,
@@ -129,6 +140,7 @@ export default function ItemAdmin() {
     setIsEditing(true);
   };
 
+  // Deletes an item after asking for confirmation
   const handleDelete = async (itemId: string) => {
 
     if (!window.confirm("Are you sure you want to delete this item?")) {
@@ -145,6 +157,7 @@ export default function ItemAdmin() {
     }
   };
 
+  // Shows a loading message while items are being fetched
   if (loading) {
     return (
       <Container>
@@ -162,9 +175,11 @@ export default function ItemAdmin() {
         <Heading level={1}>Item Admin</Heading>
       </Section>
 
+      {/* Form for adding or editing an item */}
       <Section>
         <Heading level={2}>Manage Items</Heading>
 
+        {/* ID can't be changed while editing */}
         <Input
           label="Item ID"
           name="id"
@@ -203,6 +218,7 @@ export default function ItemAdmin() {
           onChange={handleInputChange}
         />
 
+        {/* Error messages (only shown if there is one) */}
         {formError && <Text>{formError}</Text>}
         {error && <Text>{error}</Text>}
 
@@ -210,6 +226,7 @@ export default function ItemAdmin() {
           {isEditing ? "Update Item" : "Save Item"}
         </Button>
 
+        {/* Empties the form and switches back to "add" mode */}
         <Button
           variant="alert"
           onClick={() => {
@@ -229,6 +246,7 @@ export default function ItemAdmin() {
 
       </Section>
 
+      {/* List of all items, each with Update and Delete buttons */}
       <Section>
         <Heading level={2}>All Items</Heading>
 

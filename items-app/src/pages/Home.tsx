@@ -1,4 +1,4 @@
-
+// Home page: shows the app name and a welcome message
 export default function Home() {
   return (
     <div className="p-6">

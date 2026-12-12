@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Footer from "./components/Footer";
@@ -9,11 +8,12 @@ import Items from "./pages/Items";
 import Item from "./pages/Item";
 import ItemAdmin from "./pages/ItemAdmin";
 
+// Amplify (AWS sign-in) imports
 import "@aws-amplify/ui-react/styles.css";
 import { Amplify } from "aws-amplify";
 import { Authenticator } from "@aws-amplify/ui-react";
 
-// AWS Amplify configuration
+// Connects the app to your AWS Cognito user pool (handles sign-in and sign-up)
 Amplify.configure({
   Auth: {
     Cognito: {
@@ -23,17 +23,23 @@ Amplify.configure({
   },
 });
 
+// Main app: sets up sign-in, the navbar, the pages and the footer
 function App() {
   return (
+    // Lets any component (like Navbar) read who is signed in
     <Authenticator.Provider>
+      {/* Enables page navigation */}
       <BrowserRouter>
 
+        {/* Shows the sign-in / register screen until the user is logged in.
+            Users sign in with their email and give their name when registering. */}
         <Authenticator
           loginMechanisms={["email"]}
           signUpAttributes={["name"]}
         >
           <Navbar />
 
+          {/* Each route shows a different page depending on the web address */}
           <main className="p-6">
             <Routes>
               <Route path="/" element={<Home />} />

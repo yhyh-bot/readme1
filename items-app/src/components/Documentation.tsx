@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Library Imports
+// Components shown on this page
 import { Heading, Text } from './Typography';
 import { Button } from './Button';
 import { Card } from './Card';
@@ -11,7 +11,7 @@ import { CenteredHero } from './CenteredHero';
 import { AsymmetricHero } from './AsymmetricHero';
 import { Input } from './Input';
 
-// --- DOCS HELPERS ---
+// Table that lists a component's props (one row per prop)
 const PropTable: React.FC<{ props: { name: string; type: string; default: string; desc: string }[] }> = ({ props }) => (
   <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
     <table className="w-full text-left text-sm">
@@ -37,6 +37,8 @@ const PropTable: React.FC<{ props: { name: string; type: string; default: string
   </div>
 );
 
+// One documentation block: title, live preview, code snippet and props table.
+// It is reused for every component below.
 const DocSection: React.FC<{ 
   title: string; 
   description: string; 
@@ -51,11 +53,13 @@ const DocSection: React.FC<{
       <Text className="max-w-3xl text-lg">{description}</Text>
     </div>
     
+    {/* Live preview box */}
     <div className={`border border-slate-200 rounded-[2.5rem] mb-8 shadow-inner overflow-hidden bg-slate-50 ${fullWidth ? '' : 'p-6 md:p-12'}`}>
       {!fullWidth && <h4 className="text-[10px] font-black uppercase tracking-[0.3em] mb-8 text-center text-slate-400">Live Component Preview</h4>}
       <div className="flex flex-col items-center justify-center gap-8">{children}</div>
     </div>
 
+    {/* Code on the left, props table on the right */}
     <div className="grid lg:grid-cols-2 gap-8">
       <div className="flex flex-col h-full">
         <h4 className="text-xs font-black uppercase tracking-widest mb-4 text-slate-400 italic">Code Snippet</h4>
@@ -71,11 +75,12 @@ const DocSection: React.FC<{
   </section>
 );
 
+// The main page: one DocSection for each component
 export const DocumentationPortal: React.FC = () => {
   return (
     <div className="min-h-screen bg-white pb-32">
       
-      {/* 1. ASYMMETRIC HERO DOC */}
+      {/* 1. Asymmetric hero (full width, so it sits outside Container) */}
       <DocSection 
         fullWidth
         title="Hero: Asymmetric"
@@ -86,7 +91,7 @@ export const DocumentationPortal: React.FC = () => {
       </DocSection>
 
       <Container>
-        {/* 2. CENTERED HERO DOC */}
+        {/* 2. Centered hero */}
         <DocSection 
           title="Hero: Centered"
           description="A high-impact centered hero. Best for minimalist landing pages or important announcements."
@@ -97,7 +102,7 @@ export const DocumentationPortal: React.FC = () => {
           </div>
         </DocSection>
 
-        {/* 3. NAVIGATION */}
+        {/* 3. Navbar (pointer-events-none makes the preview links unclickable) */}
         <DocSection 
           title="Navigation Bar"
           description="Institutional header with glassmorphism and responsive links."
@@ -108,7 +113,7 @@ export const DocumentationPortal: React.FC = () => {
           </div>
         </DocSection>
 
-        {/* 4. LAYOUT */}
+        {/* 4. Layout (a drawn mock-up, since Container has nothing visual) */}
         <DocSection 
           title="Layout: Section & Container"
           description="Section provides vertical spacing. Container provides horizontal centering and max-width."
@@ -125,7 +130,7 @@ export const DocumentationPortal: React.FC = () => {
           </div>
         </DocSection>
 
-        {/* 5. INPUTS */}
+        {/* 5. Inputs (normal, number, error and helper text examples) */}
         <DocSection 
           title="Form Inputs"
           description="Text and numeric inputs with built-in labeling and error handling."
@@ -144,7 +149,7 @@ export const DocumentationPortal: React.FC = () => {
           </div>
         </DocSection>
 
-        {/* 6. BUTTONS */}
+        {/* 6. Buttons (one for each colour) */}
         <DocSection 
           title="Action Buttons"
           description="Semantic buttons for system interactions."
@@ -161,7 +166,7 @@ export const DocumentationPortal: React.FC = () => {
           </div>
         </DocSection>
 
-        {/* 7. CARDS */}
+        {/* 7. Cards (this one holds a Button inside it) */}
         <DocSection 
           title="Information Cards"
           description="Surface-level containers for modular data."
@@ -174,7 +179,7 @@ export const DocumentationPortal: React.FC = () => {
           </div>
         </DocSection>
 
-        {/* 8. TYPOGRAPHY */}
+        {/* 8. Typography */}
         <DocSection 
           title="Typography"
           description="Headings and body text hierarchy."
@@ -190,7 +195,7 @@ export const DocumentationPortal: React.FC = () => {
           </div>
         </DocSection>
 
-        {/* 9. FOOTER */}
+        {/* 9. Footer */}
         <DocSection 
           title="Footer"
           description="Global site footer for navigation and legal text."
@@ -202,7 +207,7 @@ export const DocumentationPortal: React.FC = () => {
         </DocSection>
       </Container>
 
-      {/* --- BRANDING FOOTER (REQUIRED) --- */}
+      {/* --- BRANDING FOOTER (REQUIRED) --- keep this at the bottom of the page */}
       <footer className="mt-20 border-t border-slate-200 py-16">
         <Container>
            <div className="flex flex-col items-center text-center gap-4">
